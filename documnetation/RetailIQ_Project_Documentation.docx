@@ -1,0 +1,512 @@
+# RetailIQ – Retail Sales Analytics Project
+
+## 1. Project Overview
+
+RetailIQ is a retail sales analytics project developed to analyze transactional sales data and present meaningful business insights through data analysis, SQL analysis, and an interactive Power BI dashboard.
+
+The project follows a complete data analytics workflow, starting from raw retail sales data and progressing through data understanding, data cleaning, exploratory data analysis, SQL-based business analysis, and Power BI visualization.
+
+The final dashboard provides an interactive view of revenue, transactions, units sold, customer information, demographic analysis, product-category performance, and sales trends.
+
+---
+
+## 2. Problem Statement
+
+Retail businesses generate large amounts of transactional data, but raw data alone does not provide an easy way to understand business performance.
+
+The objective of this project is to transform retail sales data into meaningful information that can help understand:
+
+* Overall sales performance
+* Revenue generation
+* Transaction volume
+* Units sold
+* Customer distribution
+* Gender-wise sales performance
+* Age-group-wise sales performance
+* Product-category performance
+* Sales trends over time
+
+---
+
+## 3. Project Objectives
+
+The main objectives of the RetailIQ project are:
+
+1. Understand the structure and characteristics of the retail sales dataset.
+2. Prepare and clean the data for analysis.
+3. Perform exploratory data analysis to identify useful patterns.
+4. Use SQL for database-level data handling and business analysis.
+5. Create calculated fields using DAX in Power BI.
+6. Develop meaningful KPIs for retail sales performance.
+7. Build interactive charts and filters.
+8. Create a professional and user-friendly Power BI dashboard.
+9. Present business insights in an easy-to-understand visual format.
+
+---
+
+## 4. Dataset Description
+
+The project uses a retail sales transaction dataset.
+
+The major fields used in the dataset include:
+
+| Column           | Description                       |
+| ---------------- | --------------------------------- |
+| age              | Age of the customer               |
+| customer_id      | Unique customer identifier        |
+| date             | Date of the transaction           |
+| gender           | Customer gender                   |
+| price_per_unit   | Price of one unit of the product  |
+| product_category | Category of the purchased product |
+| quantity         | Number of units purchased         |
+| total_amount     | Total transaction amount          |
+| transaction_id   | Transaction identifier            |
+
+These fields provide information about customers, products, transactions, pricing, quantities, and revenue.
+
+---
+
+## 5. Project Data Structure
+
+The project is organized into separate folders for better management of data, analysis, dashboard files, documentation, and supporting resources.
+
+```text
+RetailIQ/
+├── Data/
+│   ├── Raw/
+│   └── Cleaned/
+├── Documentation/
+│   └── retailI_project_documentation.docx
+├── PowerBI/
+│   └── RetailIQ_Dashboard.pbix
+├── Python/
+│   ├── Data Understanding/
+│   ├── Data Cleaning/
+│   ├── EDA.ipynb
+│   └── Analysis.py
+└── SQL/
+    ├── RetailIQ_SQL_Analysis.sql
+    └── Business Insights.md
+```
+
+### Data Folder
+
+The Data folder contains the original and processed datasets.
+
+* **Raw:** Contains the original retail sales dataset.
+* **Cleaned:** Contains the cleaned retail sales dataset and the file prepared for database insertion.
+
+### Documentation Folder
+
+The Documentation folder contains the complete project documentation describing the project workflow, analysis, tools, dashboard, and business insights.
+
+### Python Folder
+
+The Python folder contains files related to data understanding, data cleaning, exploratory data analysis, and analytical processing.
+
+### SQL Folder
+
+The SQL folder contains the SQL analysis queries and documented business insights derived from the retail sales data.
+
+### Power BI Folder
+
+The Power BI folder contains the final interactive RetailIQ dashboard file.
+
+---
+
+## 6. Data Understanding
+
+The first stage of the project involves understanding the retail sales dataset.
+
+The data understanding process focuses on:
+
+* Identifying available columns
+* Understanding the meaning of each field
+* Checking the structure of the dataset
+* Reviewing data types
+* Checking missing values
+* Checking duplicate records
+* Understanding numerical and categorical variables
+* Identifying fields required for further analysis
+
+Basic dataset inspection was performed using Python functions such as `head()`, `info()`, `shape`, `describe()`, and missing-value checks.
+
+This step helps determine the quality and suitability of the dataset before performing further analysis.
+
+---
+
+## 7. Data Cleaning
+
+The raw dataset is processed before analysis and visualization.
+
+The cleaning stage focuses on preparing consistent and usable data for downstream analysis.
+
+The process includes checking:
+
+* Missing or null values
+* Duplicate records
+* Incorrect or inconsistent data
+* Data types
+* Numerical fields
+* Date fields
+* Categorical fields
+
+The cleaned dataset is stored separately from the raw dataset so that the original data remains preserved.
+
+---
+
+## 8. Exploratory Data Analysis (EDA)
+
+Exploratory Data Analysis is performed to understand patterns and relationships within the retail sales data.
+
+The analysis focuses on important business dimensions such as:
+
+### Revenue Analysis
+
+Analyze total sales revenue and understand revenue distribution.
+
+### Customer Analysis
+
+Analyze customer-related information using customer IDs, gender, and age.
+
+### Gender Analysis
+
+Compare sales performance across different genders.
+
+### Age Group Analysis
+
+Customers are grouped into different age ranges to understand revenue contribution by age group.
+
+### Product Category Analysis
+
+Analyze sales performance across different product categories.
+
+### Date-wise Analysis
+
+Analyze revenue and sales trends over time.
+
+EDA helps identify patterns that can later be represented through Power BI visualizations and SQL-based business analysis.
+
+---
+
+## 9. SQL / Database Analysis
+
+The retail sales data is analyzed using a MySQL database environment.
+
+### Database Setup
+
+* **Database:** `retailiq_db`
+* **Table:** `retail_sales`
+* **Server:** Localhost
+* **Port:** 3306
+* **Database Management System:** MySQL
+
+SQL is used to perform business-oriented analysis on the retail sales data.
+
+The SQL analysis covers:
+
+* Overall business performance
+* Total revenue
+* Total transactions
+* Total units sold
+* Average transaction value
+* Total unique customers
+* Revenue by product category
+* Revenue by gender
+* Monthly revenue
+* Revenue by age group
+* Units sold by product category
+* Average transaction value by category
+* Gender and product category analysis
+* Top-value transactions
+* Monthly revenue by product category
+
+The SQL queries are stored in `RetailIQ_SQL_Analysis.sql`, while the resulting business insights and recommendations are documented in `Business Insights.md`.
+
+---
+
+## 10. Power BI
+
+Power BI is used to transform the processed retail sales data into an interactive dashboard.
+
+The Power BI workflow includes:
+
+1. Connecting the data source.
+2. Loading the retail sales data.
+3. Checking available fields.
+4. Creating calculated fields.
+5. Creating KPI cards.
+6. Creating charts.
+7. Adding interactive slicers.
+8. Formatting the dashboard.
+9. Designing the final RetailIQ dashboard.
+
+---
+
+## 11. DAX and Calculated Column
+
+DAX (Data Analysis Expressions) is used in Power BI to create calculated fields.
+
+One calculated column created in the project is **Age Group**.
+
+Customers are categorized into the following groups:
+
+* 18–25
+* 26–35
+* 36–45
+* 46–55
+* 56+
+
+This categorization makes it easier to analyze revenue across different customer age groups.
+
+---
+
+## 12. Key Performance Indicators (KPIs)
+
+The dashboard contains four major KPI cards:
+
+### Total Revenue
+
+Represents the total sales amount generated from the transactions.
+
+**Value: ₹456,000**
+
+### Total Transactions
+
+Represents the number of transactions recorded.
+
+**Value: 1,000**
+
+### Total Units Sold
+
+Represents the total quantity of products sold.
+
+**Value: 2,514**
+
+### Total Customers
+
+Represents the number of unique customer identifiers.
+
+**Value: 1,000**
+
+These KPIs provide a quick overview of the overall retail business performance.
+
+---
+
+## 13. Dashboard Visualizations
+
+The RetailIQ dashboard contains multiple visualizations designed to answer different business questions.
+
+### Revenue by Gender
+
+This visualization compares revenue generated by different customer genders.
+
+### Revenue by Date
+
+This visualization presents the sales/revenue trend over time and helps identify changes in sales performance across dates.
+
+### Revenue by Age Group
+
+This visualization compares revenue generated by different customer age groups.
+
+### Revenue by Product Category
+
+A donut chart is used to visualize the contribution of different product categories to overall revenue.
+
+The dashboard visualizations help users understand customer behavior, product performance, and sales trends.
+
+---
+
+## 14. Interactive Filters
+
+The dashboard includes interactive slicers that allow users to filter the displayed information.
+
+### Date Filter
+
+Users can select a specific date range to analyze sales performance for a particular period.
+
+### Product Category Filter
+
+Users can select a product category and analyze the corresponding dashboard metrics and visualizations.
+
+These filters make the dashboard interactive and allow users to explore the data based on their requirements.
+
+---
+
+## 15. Dashboard Design
+
+The final dashboard is designed with a clean and professional layout.
+
+The design includes:
+
+* A dashboard title
+* KPI cards
+* Interactive slicers
+* Analytical charts
+* Donut chart
+* Consistent backgrounds
+* Consistent typography
+* Organized visual placement
+* Clear labels and values
+
+The objective of the design is to make important business information easy to identify and understand.
+
+---
+
+## 16. Key Business Questions Addressed
+
+The RetailIQ dashboard and analysis help answer questions such as:
+
+1. What is the overall revenue generated?
+2. How many transactions were recorded?
+3. How many units were sold?
+4. How many customers are represented in the dataset?
+5. Which gender contributes more to revenue?
+6. Which age group contributes more to revenue?
+7. How does revenue change over time?
+8. Which product categories contribute to overall revenue?
+9. How does sales performance change when a particular date range is selected?
+10. How does sales performance change for different product categories?
+
+---
+
+## 17. Key Business Insights
+
+The SQL analysis and dashboard provide the following key findings:
+
+### Overall Performance
+
+* Total Revenue: **₹456,000**
+* Total Transactions: **1,000**
+* Total Units Sold: **2,514**
+* Average Transaction Value: **₹456**
+* Total Customers: **1,000**
+
+### Product Category
+
+* Electronics generated the highest revenue: **₹156,905**
+* Clothing generated **₹155,580**
+* Beauty generated **₹143,515**
+
+**Insight:** Electronics is the top-performing product category by revenue.
+
+### Gender
+
+* Female Revenue: **₹232,840**
+* Male Revenue: **₹223,160**
+
+**Insight:** Female customers generated slightly higher revenue than male customers.
+
+### Monthly Performance
+
+**Insight:** May was identified as the highest-revenue month in the analyzed dataset.
+
+### Age Group
+
+**Insight:** The **46–55 age group** generated the highest revenue among the analyzed age groups, with revenue of **₹100,690**.
+
+---
+
+## 18. Business Recommendations
+
+Based on the analysis, the following recommendations can be considered:
+
+1. Prioritize inventory planning for high-revenue product categories such as Electronics and Clothing.
+2. Analyze customer preferences across gender and age groups for targeted marketing.
+3. Use high-performing sales periods such as May as a reference for future promotional planning.
+4. Monitor average transaction value to understand changes in customer spending behavior.
+5. Consider both revenue and units sold when making inventory decisions.
+6. Monitor high-value transactions to understand customer purchasing patterns.
+7. Continue tracking product, customer, demographic, and time-based sales trends.
+
+---
+
+## 19. Tools and Technologies
+
+The project uses the following technologies and tools:
+
+* **Python** – Data understanding, data cleaning, EDA, and analysis
+* **Pandas** – Data manipulation and analysis
+* **NumPy** – Numerical operations
+* **Jupyter Notebook** – Exploratory analysis
+* **MySQL** – Database management and SQL analysis
+* **SQL** – Database queries and business analysis
+* **Power BI** – Data visualization and dashboard development
+* **DAX** – Calculated columns and Power BI analysis
+
+---
+
+## 20. Project Workflow
+
+The overall RetailIQ workflow can be summarized as:
+
+```text
+Raw Retail Sales Data
+        ↓
+Data Understanding
+        ↓
+Data Cleaning
+        ↓
+Cleaned Dataset
+        ↓
+Exploratory Data Analysis
+        ↓
+MySQL / SQL Business Analysis
+        ↓
+Power BI Data Connection
+        ↓
+DAX & Data Modeling
+        ↓
+KPI Creation
+        ↓
+Visualizations
+        ↓
+Interactive Filters
+        ↓
+RetailIQ Dashboard
+        ↓
+Business Insights
+```
+
+---
+
+## 21. Project Deliverables
+
+The final project contains:
+
+* Raw retail sales dataset
+* Cleaned retail sales dataset
+* Python analysis files
+* SQL analysis and business insight files
+* Power BI dashboard file
+* Project documentation
+
+---
+
+## 22. Skills Demonstrated
+
+Through this project, the following skills are demonstrated:
+
+* Data Understanding
+* Data Cleaning
+* Exploratory Data Analysis
+* Python
+* Pandas
+* SQL
+* MySQL
+* Power BI
+* DAX
+* Data Visualization
+* Dashboard Development
+* Business Data Analysis
+* Business Insight Generation
+
+---
+
+## 23. Conclusion
+
+RetailIQ demonstrates an end-to-end retail sales analytics workflow, from raw data preparation to interactive business intelligence reporting.
+
+The project combines Python-based data analysis, SQL/MySQL business analysis, Power BI visualization, and DAX-based calculations to transform transactional retail data into meaningful business information.
+
+The final Power BI dashboard provides a consolidated view of sales performance, customer segments, product categories, and sales trends, making retail data easier to understand and supporting data-driven business decisions.
